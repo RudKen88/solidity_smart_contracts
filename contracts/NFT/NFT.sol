@@ -117,6 +117,7 @@ contract NFT is ERC721Enumerable, Ownable {
   }
 
   function withdraw() public payable onlyOwner {
-    require(payable(msg.sender).send(address(this).balance));
+    (bool success, ) = payable(msg.sender).call{value: address(this).balance}("");
+    require(success);
   }
 }
